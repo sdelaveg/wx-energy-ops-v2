@@ -1,0 +1,16 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: wx-energy-ops-v2
+spec:
+  template:
+    spec:
+      containers:
+        - image: ghcr.io/sdelaveg/wx-energy-ops-v2:v1.0.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MODEL_VERSION
+              value: "v2.0-champion-rf"
+            - name: OPTIMAL_THRESHOLD
+              value: "0.30"

@@ -1,0 +1,9 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: wx-energy-ops-v2-prod
+  annotations:
+    autoscaling.knative.dev/minScale: "2"
+    autoscaling.knative.dev/maxScale: "6"
+    gitops.wx-energy-ops/environment: "production"
+    gitops.wx-energy-ops/promotion-policy: "pull-request-and-hitl-approval"

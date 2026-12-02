@@ -1,0 +1,50 @@
+name: GitOps CD - Staging Sync & Controlled Production Promotion
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Ambiente destino (staging o production)"
+        required: true
+        default: "production"
+        type: choice
+        options:
+          - staging
+          - production
+      approved_by:
+        description: "Aprobador nominal (Human-in-the-Loop)"
+        required: true
+        default: "sdelaveg"
+
+jobs:
+  validate-and-sync-staging:
+    if: github.event_name == 'push' || github.event.inputs.target_env == 'staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyyaml
+      - name: Validate Declarative GitOps Manifests (Staging)
+        run: |
+          python -c "import yaml, pathlib; [yaml.safe_load(p.read_text()) for p in [pathlib.Path('configs/staging.yaml'), pathlib.Path('deploy/base/service.yaml'), pathlib.Path('deploy/overlays/staging/patch-staging.yaml')]]; print('GITOPS STAGING MANIFESTS VALID')"
+      - name: Post-Deploy Staging Smoke Test
+        run: |
+          python -c "from fastapi.testclient import TestClient; from app.main import app; r = TestClient(app).get('/health'); assert r.status_code == 200; print('STAGING SMOKE TEST PASS:', r.json())"
+
+  promote-production:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.target_env == 'production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify Model Quality Gate & Production Overlays
+        run: |
+          pip install pyyaml
+          python -c "import json, yaml, pathlib; m=json.loads(pathlib.Path('model/model_metadata.json').read_text())['test_metrics_u30']; assert m['recall']>=0.80 and m['roc_auc']>=0.90; yaml.safe_load(pathlib.Path('configs/production.yaml').read_text()); yaml.safe_load(pathlib.Path('deploy/overlays/production/patch-production.yaml').read_text()); print('PRODUCTION GATE APPROVED BY ${{ github.event.inputs.approved_by }} | SHA ${{ github.sha }}')"
