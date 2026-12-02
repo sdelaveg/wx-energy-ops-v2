@@ -14,3 +14,5 @@
 - **2026-12-02 | Hito 4 — CI/CD ampliado y GitOps declarativo:** Se agregó `Makefile`, configuración de linting (`ruff.toml`), manifiestos declarativos por ambiente (`deploy/base`, `deploy/overlays/{staging,production}`, `configs/{staging,production}.yaml`), cobertura en `pytest` (94 % total en `app/`), smoke test en verde y workflow `cd_gitops.yml`.
 
 - **2026-12-02 | Hito 5 — Fallo controlado y reversión GitOps (`git revert`):** Se introdujo intencionalmente una degradación en `model/model_metadata.json` (`recall=0.65`), verificando que el *quality gate* bloqueó el pipeline CI en GitHub Actions antes de la construcción de la imagen Docker. Se ejecutó `git revert HEAD`, restaurando `recall=0.871` y devolviendo el CI a estado verde (17/17 pruebas).
+
+- **2026-12-02 | Hito 6 — Documentación de Arquitectura y Preparación de PR:** Se añadieron `docs/adr/ADR-001`, `docs/adr/ADR-002`, `docs/DATA_CARD.md` y la sección de Pipeline Fase III con badge CI en `README.md`, listos para revisión y merge vía Pull Request hacia `main`.

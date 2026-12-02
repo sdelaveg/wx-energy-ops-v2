@@ -101,3 +101,21 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -
 ```bash
 pytest
 ```
+
+---
+
+## Fase III — Pipeline MLOps & GitOps Automatizado
+
+[![MLOps CI](https://github.com/sdelaveg/wx-energy-ops-v2/actions/workflows/ci_mlops.yml/badge.svg)](https://github.com/sdelaveg/wx-energy-ops-v2/actions/workflows/ci_mlops.yml)
+
+### Reproducción rápida (`Makefile`)
+- `make setup`: instala dependencias fijadas (`scikit-learn==1.6.1`) y herramientas de calidad.
+- `make lint`: linting estático con Ruff.
+- `make test`: 17 pruebas (API, modelo, contratos de datos y quality gate) con cobertura del 94%.
+- `make smoke-test`: verificación operativa de `/health`.
+- `make build`: construcción de imagen Docker.
+
+### Arquitectura y Gobernanza
+- **CI (`.github/workflows/ci_mlops.yml`):** Ruff -> Pytest + Cobertura -> Contratos de Datos (`app/data_contracts.py`) -> *Quality Gate* (`Recall >= 0.80`, `ROC-AUC >= 0.90`, `Brier <= 0.10`) -> Smoke Test -> Docker Build etiquetado por SHA.
+- **CD / GitOps (`.github/workflows/cd_gitops.yml`):** Manifiestos declarativos en `configs/` y `deploy/overlays/{staging,production}/`. Merge a `main` valida `staging`; promoción a `production` mediante aprobación explícita (`workflow_dispatch`).
+- **Documentación y Auditoría:** `docs/adr/`, `docs/DATA_CARD.md`, `model/MODEL_CARD.md` y `evidence/bitacora.md`.
