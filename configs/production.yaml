@@ -1,0 +1,14 @@
+environment: production
+model_version: v2.0-champion-rf
+optimal_threshold: 0.30
+quality_gate:
+  min_recall: 0.80
+  min_roc_auc: 0.90
+  max_brier_score: 0.10
+scaling:
+  min_instances: 2
+  max_instances: 6
+governance:
+  kill_switch_ready: true
+  cooldown_hours: 72
+log_level: INFO

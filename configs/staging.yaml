@@ -1,0 +1,11 @@
+environment: staging
+model_version: v2.0-champion-rf
+optimal_threshold: 0.30
+quality_gate:
+  min_recall: 0.80
+  min_roc_auc: 0.90
+  max_brier_score: 0.10
+scaling:
+  min_instances: 1
+  max_instances: 3
+log_level: DEBUG
