@@ -19,7 +19,7 @@
   ],
   "test_metrics_u30": {
     "roc_auc": 0.9785,
-    "recall": 0.65,
+    "recall": 0.871,
     "precision": 0.8438,
     "f1_score": 0.8571,
     "f2_score": 0.8654,
