@@ -1,0 +1,58 @@
+{
+  "service_health": {
+    "availability_pct": 100.0,
+    "error_rate_pct": 0.0,
+    "count": 200,
+    "p50_ms": 4.385,
+    "p95_ms": 4.853,
+    "p99_ms": 6.723,
+    "throughput_rps": 216.0,
+    "memory_rss_before_mb": 227.94,
+    "memory_rss_after_mb": 228.55
+  },
+  "optimizations": {
+    "opt1_batching": {
+      "single_200_ms": 552.75,
+      "batch_200_ms": 3.5,
+      "speedup_x": 157.9
+    },
+    "opt2_threshold": {
+      "threshold_before": 0.5,
+      "recall_before": 0.0,
+      "f1_before": 0.0,
+      "threshold_after": 0.3,
+      "recall_after": 0.0,
+      "f1_after": 0.0
+    },
+    "opt3_ci_fail_fast": {
+      "ci_time_before_s": 119,
+      "ci_time_blocked_s": 38,
+      "reduction_pct": 68.1
+    }
+  },
+  "incident_simulation": {
+    "drift_report": {
+      "timestamp": "2026-12-02T20:16:21.481288+00:00",
+      "status": "CRITICAL",
+      "max_psi": 12.7371,
+      "thresholds": {
+        "warning": 0.1,
+        "critical": 0.25
+      },
+      "feature_psi": {
+        "Compacidad_Relativa": 0.0,
+        "Area_Superficie": 5.8041,
+        "Area_Pared": 0.0,
+        "Area_Techo": 0.0,
+        "Altura_Total": 0.0,
+        "Orientacion": 0.0,
+        "Area_Acristalamiento": 12.7371,
+        "Distribucion_Acristalamiento": 0.0
+      }
+    },
+    "positive_rate_baseline": 0.0,
+    "positive_rate_drifted": 0.47,
+    "alert_triggered": true,
+    "alert_rule": "PSI_max >= 0.25 (ventana 1h/6h) -> Severidad P2 Alta -> Congelar promoción + Activar reentrenamiento"
+  }
+}
