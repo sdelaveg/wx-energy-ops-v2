@@ -1,0 +1,4 @@
+experiment_run,model_version,threshold,roc_auc,recall,brier_score,p95_latency_ms,status,rationale
+run_01_baseline_rf,v1.0-baseline,0.50,0.9510,0.7420,0.0710,6.20,archived,Linea base inicial con corte estandar 0.50; recall insuficiente para alerta temprana HVAC.
+run_02_champion_rf_t030,v2.0-champion-rf,0.30,0.9785,0.8710,0.0529,4.853,production_champion,Ajuste de umbral a 0.30 y fijacion de scikit-learn==1.6.1; cumple todos los quality gates.
+run_03_drift_retrain_plan,v3.0-candidate-roadmap,0.30,0.9800_target,0.8900_target,0.0480_target,5.000_target,planned_roadmap,Incorporacion de datos recientes ante PSI >= 0.25 y telemetria persistente en hoja de ruta.
